@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+// stateless
+// material app
+
+// Screen wont change
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // MaterialApp = theme de toda la app
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.teal,
+          brightness: Brightness.dark,
+        ),
+      ),
+      // Scaffold = skeleton of entire app
+      home: Scaffold(
+        appBar: AppBar(
+          // titulo del navbar
+          title: Text('Flutter Mapp'),
+          // propiedad que centra el titulo
+          centerTitle: true,
+          // icono
+          leading: Icon(Icons.login),
+          // lista de widgets del navbar
+          actions: [Text('asdasdasd'), Icon(Icons.login)],
+          // color de fondo del navbar
+          backgroundColor: Colors.teal,
+        ),
+      ),
+    );
+  }
+}
