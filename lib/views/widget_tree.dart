@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project/views/data/notifiers.dart';
-import 'package:flutter_project/views/pages/contacto_page.dart';
-import 'package:flutter_project/views/pages/home_page.dart';
-import 'package:flutter_project/views/pages/profile_page.dart';
-import 'package:flutter_project/views/widgets/navbar_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'data/constants.dart';
+import 'data/notifiers.dart';
+import 'pages/about_page.dart';
+import 'pages/contacto_page.dart';
+import 'pages/home_page.dart';
+import 'pages/profile_page.dart';
+import 'pages/settings_page.dart';
+import 'widgets/navbar_widget.dart';
 
-List<Widget> pages = [HomePage(), ProfilePage(), ContactoPage()];
+List<Widget> pages = [
+  HomePage(),
+  ProfilePage(title: "Title desd widget"),
+  ContactoPage(title: "contactoahorasi"),
+];
 
 class WidgetTree extends StatelessWidget {
   const WidgetTree({super.key});
@@ -16,6 +24,39 @@ class WidgetTree extends StatelessWidget {
       appBar: AppBar(
         title: Text('App bar'),
         actions: [
+          // IconButton(
+          //   onPressed: () {
+          //     Navigator.pushReplacement(
+          //       context,
+          //       MaterialPageRoute(
+          //         builder: (context) {
+          //           return SettingsPage();
+          //         },
+          //       ),
+          //     );
+          //   },
+          //   icon: Icon(Icons.settings),
+          // ),
+          IconButton(
+            onPressed: () async {
+              final SharedPreferences prefs =
+                  await SharedPreferences.getInstance();
+              await prefs.setBool(
+                Kconstants.themeModeKey,
+                isDarkModeNotifier.value = !isDarkModeNotifier.value,
+              );
+
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return SettingsPage(title: "Setting desde widget");
+                  },
+                ),
+              );
+            },
+            icon: Icon(Icons.settings),
+          ),
           IconButton(
             onPressed: () {
               isDarkModeNotifier.value = !isDarkModeNotifier.value;
@@ -28,6 +69,32 @@ class WidgetTree extends StatelessWidget {
                 );
               },
             ),
+          ),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return ContactoPage(title: "contacto desde tree");
+                  },
+                ),
+              );
+            },
+            icon: Icon(Icons.phone),
+          ),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return AboutPage();
+                  },
+                ),
+              );
+            },
+            icon: Icon(Icons.person),
           ),
         ],
       ),

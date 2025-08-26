@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project/views/data/notifiers.dart';
-import 'package:flutter_project/views/widget_tree.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'views/data/constants.dart';
+import 'views/data/notifiers.dart';
+import 'views/pages/welcome_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -23,6 +25,18 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   @override
+  void initState() {
+    initThemeMode();
+    super.initState();
+  }
+
+  void initThemeMode() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final bool? repeat = prefs.getBool(Kconstants.themeModeKey);
+    isDarkModeNotifier.value = repeat ?? false;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: isDarkModeNotifier,
@@ -35,7 +49,7 @@ class _MyAppState extends State<MyApp> {
               brightness: isDarkModeNotifier == true ? isDarkMode : isLightMode,
             ),
           ),
-          home: WidgetTree(),
+          home: WelcomePage(),
         );
       },
     );
